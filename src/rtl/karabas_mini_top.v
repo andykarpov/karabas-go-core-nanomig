@@ -253,6 +253,7 @@ kg_mcu2 #(
 	.ENABLE_IMG(1),      // DF0-DF3 (slots 0-3), HDF0 / HDF1 (4, 5)
 	.IMG_OUT_LATENCY(3),
 	.ENABLE_RTC(1),      // rtc_mode 3: the MSM6242B of minimig
+	.RTC_FIFO_AW(8),     // SetClock writes the 13 registers in a row: 8 places could lose some
 	.ENABLE_AUX(1),      // the level meters of the dot matrix
 	.ENABLE_FT(0),
 	.ENABLE_SD2(0)
@@ -276,7 +277,7 @@ kg_mcu2 #(
 	.JOY_L(joy_l16), .JOY_R(joy_r16), .JOY_WR(),
 	.PS2_CMD(16'h0000), .PS2_CMD_WR(1'b0),
 
-	.LD_KIND(l2_ld_kind), .LD_SLOT(), .LD_SIZE(), .LD_START(), .LD_ACTIVE(l2_ld_active), .LD_END(),
+	.LD_KIND(l2_ld_kind), .LD_SLOT(), .LD_SIZE(), .LD_EXT(), .LD_START(), .LD_ACTIVE(l2_ld_active), .LD_END(),
 	.LD_ADDR(l2_ld_addr), .LD_DATA(l2_ld_data), .LD_WR(l2_ld_wr), .LD_READY(1'b1),
 
 	.OSD_WR(osd_wr), .OSD_WADDR(osd_waddr), .OSD_WDATA(osd_wdata), .OSD_EN(osd_en),
@@ -297,6 +298,9 @@ kg_mcu2 #(
 	.PORT_CFG(128'd0), .PORT_IN_FULL(), .PORT_STAT(), .PORT_STAT_WR(),
 	.RTC_A({ 4'h0, rtc_a }), .RTC_DI({ 4'h0, rtc_wdata }), .RTC_CS(rtc_wr), .RTC_WR_N(~rtc_wr), .RTC_DO(rtc_rdata8),
 	.MATRIX_CMD(matrix_cmd), .MATRIX_CMD_WR(matrix_cmd_wr), .DEBUG_ADDR(16'd0), .DEBUG_DATA(16'd0),
+	.RPC_A(11'd0), .RPC_WE(1'b0), .RPC_WD(8'd0), .RPC_RD(),
+	.HDD_CE(1'b0), .HDD_CMD_REQ(1'b0), .HDD_DAT_REQ(1'b0), .HDD_CDDA_REQ(1'b0), .HDD_DATA_IN(16'd0),
+	.HDD_ADDR(), .HDD_DATA_OUT(), .HDD_WR(), .HDD_STATUS_WR(), .HDD_DATA_WR(), .HDD_DATA_RD(), .HDD_CDDA_WR(),
 
 	.FT_SPI_ON(), .FT_VGA_ON(), .FT_RESET(), .FT_SCK(), .FT_MOSI(), .FT_MISO(1'b1), .FT_CS_N(),
 	.SD2_SCK(), .SD2_MOSI(), .SD2_MISO(1'b1), .SD2_CS_N()
